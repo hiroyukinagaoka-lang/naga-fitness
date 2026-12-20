@@ -4,15 +4,30 @@
  const store='naga.start.v1'
  if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)q('#install').hidden=true
  const render=()=>{
-   state.textContent='v0.9.8 ・ '+(navigator.onLine?'':'オフライン ・ ')+(ready?'オフライン起動の準備完了':'初期データを準備しています…')
+   if(hasUpdate)return
+   state.textContent='v0.9.9 ・ '+(navigator.onLine?'':'オフライン ・ ')+(ready?'オフライン起動の準備完了':'初期データを準備しています…')
  }
- let ready=false
+ let ready=false,hasUpdate=false
  addEventListener('online',render);addEventListener('offline',render)
  if('serviceWorker' in navigator){
+  const checkVersion=()=>navigator.serviceWorker.controller?.postMessage('naga-version')
+  navigator.serviceWorker.addEventListener('controllerchange',checkVersion)
+  navigator.serviceWorker.addEventListener('message',event=>{
+   if(event.source!==navigator.serviceWorker.controller||event.data?.type!=='naga-version'||event.data.id==='d84ee106e5594789'||hasUpdate)return
+   hasUpdate=true
+   state.textContent='更新の準備ができました。'
+   const reload=document.createElement('button')
+   reload.textContent='最新版を開く'
+   reload.onclick=()=>{if(confirm('保存していない入力は消えます。再読み込みしますか？'))location.reload()}
+   state.append(reload)
+  })
   navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(async registration=>{
    await navigator.serviceWorker.ready
-   ready=true;render()
-   const updated=()=>{state.textContent='更新があります。記録を保存してアプリを閉じ、開き直してください。'}
+   ready=true;render();checkVersion()
+   document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&navigator.onLine&&!hasUpdate)registration.update().catch(()=>{})
+   })
+   const updated=()=>{if(!hasUpdate)state.textContent='更新があります。記録を保存してアプリを閉じ、開き直してください。'}
    if(registration.waiting)updated()
    registration.addEventListener('updatefound',()=>{
     const worker=registration.installing
@@ -30,7 +45,7 @@
    const hex=code.toLowerCase().replace(/[\s-]/g,'')
    if(!/^[a-f0-9]{32}$/.test(hex))throw Error('key')
    const key=await crypto.subtle.importKey('raw',Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['decrypt'])
-   const response=await fetch('./app-8d60bc7c59d6d31e.bin',{cache:'default'})
+   const response=await fetch('./app-d84ee106e5594789.bin',{cache:'default'})
    if(!response.ok)throw Error('load')
    const data=new Uint8Array(await response.arrayBuffer())
    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12))
