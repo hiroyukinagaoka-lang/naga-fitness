@@ -1,6 +1,6 @@
 const prefix='naga-fitness-v5-'
-const version=prefix+'bcc0a283e7868969'
-const assets=['./','./open.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./app-bcc0a283e7868969.bin']
+const version=prefix+'b29f52a03e8305a3'
+const assets=['./','./open.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./app-b29f52a03e8305a3.bin']
 const url=s=>new URL(s,self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
