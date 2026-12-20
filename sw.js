@@ -1,10 +1,11 @@
 const prefix='naga-fitness-v5-'
-const version=prefix+'422907b3053c2d50'
-const assets=['./','./open.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./app-422907b3053c2d50.bin']
+const version=prefix+'bcc0a283e7868969'
+const assets=['./','./open.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./app-bcc0a283e7868969.bin']
 const url=s=>new URL(s,self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(assets.map(s=>new Request(url(s),{cache:'reload'})))
+ await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==version)await caches.delete(k)

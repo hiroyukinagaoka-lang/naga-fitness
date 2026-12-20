@@ -1,4 +1,4 @@
-Tesseract.js-core 7 and tessdata_fast (eng, jpn) / Apache 2.0
+PDF.js 5.6.205 and Tesseract.js-core 7 and tessdata_fast (eng, jpn) / Apache 2.0
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
