@@ -4,7 +4,7 @@
  const store='naga.start.v1'
  if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)q('#install').hidden=true
  const render=()=>{
-   state.textContent='v0.9.5 ・ '+(navigator.onLine?'':'オフライン ・ ')+(ready?'オフライン起動の準備完了':'初期データを準備しています…')
+   state.textContent='v0.9.6 ・ '+(navigator.onLine?'':'オフライン ・ ')+(ready?'オフライン起動の準備完了':'初期データを準備しています…')
  }
  let ready=false
  addEventListener('online',render);addEventListener('offline',render)
@@ -30,7 +30,7 @@
    const hex=code.toLowerCase().replace(/[\s-]/g,'')
    if(!/^[a-f0-9]{32}$/.test(hex))throw Error('key')
    const key=await crypto.subtle.importKey('raw',Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['decrypt'])
-   const response=await fetch('./app-dedd8a6517131e28.bin',{cache:'default'})
+   const response=await fetch('./app-9bf0818a092dbe50.bin',{cache:'default'})
    if(!response.ok)throw Error('load')
    const data=new Uint8Array(await response.arrayBuffer())
    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12))
