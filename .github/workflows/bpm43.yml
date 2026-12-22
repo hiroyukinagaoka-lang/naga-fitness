@@ -1,4 +1,4 @@
-name: Sign NAGA BPM 43
+name: Verify NAGA BPM 43
 on:
   push:
     branches: [preview/bpm43-web]
@@ -14,21 +14,31 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout: .github/bpm43.plist
-          sparse-checkout-cone-mode: false
-      - name: Sign with Apple Shortcuts
+          sparse-checkout: .github
+      - name: Check signed contents with Apple Archive
         run: |
-          set -eu
-          plutil -lint .github/bpm43.plist
-          mkdir -p input signed
-          plutil -convert binary1 .github/bpm43.plist -o 'input/NAGA BPM 43.shortcut'
-          /usr/bin/shortcuts sign --mode anyone --input 'input/NAGA BPM 43.shortcut' --output 'signed/NAGA BPM 43.shortcut'
-          test -s 'signed/NAGA BPM 43.shortcut'
-          test "$(head -c4 'signed/NAGA BPM 43.shortcut')" = AEA1
-          shasum -a 256 'signed/NAGA BPM 43.shortcut'
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: naga-bpm-43
-          path: signed/*.shortcut
-          retention-days: 1
-          if-no-files-found: error
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct,plistlib,hashlib
+          data=Path('.github/result943b.shortcut').read_bytes()
+          assert hashlib.sha256(data).hexdigest()=='c75291f0fd2047efd31b61e6941ff3afb6b97ee70ddaa05f8c90d5f2cb16393f'
+          profile,n=struct.unpack_from('<II',data,4)
+          assert data[:4]==b'AEA1' and profile==0 and 0<n<len(data)-12
+          Path('leaf.der').write_bytes(plistlib.loads(data[12:12+n])['SigningCertificateChain'][0])
+          PY
+          openssl x509 -in leaf.der -inform DER -noout -pubkey | openssl pkey -pubin -outform DER > pub.der
+          tail -c 65 pub.der > pub.bin
+          aea decrypt -i .github/result943b.shortcut -o verified.aa -sign-pub pub.bin
+          mkdir check
+          aa extract -i verified.aa -d check
+          python3 - <<'PY'
+          from pathlib import Path
+          import plistlib
+          assert list(Path('check').iterdir())==[Path('check/Shortcut.wflow')]
+          expected=plistlib.loads(Path('.github/bpm43-normal.plist').read_bytes())
+          result=plistlib.loads(Path('check/Shortcut.wflow').read_bytes())
+          assert plistlib.dumps(expected)==plistlib.dumps(result)
+          assert len(result['WFWorkflowActions'])==8
+          print('Verified signed archive and all eight actions')
+          PY
