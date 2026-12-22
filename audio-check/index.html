@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="naga-pwa" content="1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#201e44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NAGA">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; object-src 'none'; worker-src 'self' blob:; img-src 'self' blob: data:; manifest-src 'self'; connect-src 'self' https://api.getsong.co/search/ https://musicbrainz.org/ws/2/recording/ https://acousticbrainz.org/api/v1/low-level https://labs.api.listenbrainz.org/spotify-id-from-metadata/json https://api.reccobeats.com/v1/track https://api.reccobeats.com/v1/audio-features; base-uri 'none'; form-action 'none'">
+
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<title>NAGA FITNESS AI</title>
+<style>
+body{background:#f4f5fa;color:#191d35;font:16px/1.6 system-ui;margin:0}
+#gate{margin:auto;max-width:440px;padding:max(20px,env(safe-area-inset-top)) 18px 48px}
+#gate section{background:#201e44;border-radius:26px;color:white;padding:24px;background:radial-gradient(circle at 110% 0,#6552cb,transparent 58%),#201e44}
+#gate strong{display:flex;gap:10px;align-items:center;font:bold italic 19px Arial}
+#gate img{border-radius:12px;width:44px}
+#gate h1{font-size:1.65rem;margin:28px 0 0}
+#gate p{font-size:14px;margin:10px 0}
+#gate form{padding:20px;margin-top:15px;border-radius:23px;background:#fff;border:1px solid #dfe1ed}
+#gate label{display:block;font-weight:650}
+#gate input[type=password]{font:16px monospace;box-sizing:border-box;width:100%;padding:14px 10px;border-radius:12px;border:1px solid #9498b3;margin:8px 0;background:#fafaff;color:#20203d}
+#gate label.remember{display:flex;align-items:center;min-height:46px;font-size:14px}
+#gate input[type=checkbox]{width:20px;height:20px;margin:0 8px 0 0;accent-color:#5842c1}
+#gate button{width:100%;min-height:50px;border:0;border-radius:14px;background:#5842c1;color:white;font:inherit;font-weight:bold}
+#gate button:disabled{opacity:.6}
+#gate #problem{color:#9c1741}
+#gate ol{padding-left:22px;font-size:14px}
+#gate li{margin:5px 0}
+#gate aside{padding:16px 6px}
+#offlineState{font:12px/1.4 system-ui;color:#565072;text-align:center;padding:8px 6px;background:#e9e6f9}
+</style>
+</head>
+<body>
+<div id="offlineState" role="status">初回の準備中です…</div>
+<main id="gate">
+<section><strong><img src="./icon-192.png" alt="">NAGA FITNESS AI</strong>
+<h1>運動の音声チェック</h1><p>確認用キーを入力し、「運動画面を開く」→「対話で記録する」を押してください。実際の個人情報は入力しないでください。</p></section>
+<form id="openApp" autocomplete="off">
+<label>確認用キー<input type="password" name="unlockKey" required autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="確認用キーを貼り付け"></label>
+<button type="submit">アプリを開く</button>
+<p id="problem" role="alert"></p>
+</form>
+<p><a href="https://getsongbpm.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">BPM data by GetSongBPM</a></p>
+</main>
+<div id="app" hidden></div><div role="status" id="toast"></div>
+<script id="reader" type="text/plain"></script>
+<script src="./open.js" defer></script>
+</body></html>
