@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#201e44">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NAGA">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; object-src 'none'; worker-src 'self' blob:; img-src 'self' blob: data:; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; object-src 'none'; worker-src 'self' blob:; img-src 'self' blob: data:; manifest-src 'self'; connect-src 'self' https://api.getsong.co/search/; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" href="./icon-192.png">
@@ -49,6 +49,7 @@ body{background:#f4f5fa;color:#191d35;font:16px/1.6 system-ui;margin:0}
 <button type="submit">アプリを開く</button>
 <p id="problem" role="alert"></p>
 <p>起動キーと個人のパスフレーズは別です。ご自身の端末だけでご利用ください。</p></form>
+<p><a href="https://getsongbpm.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">BPM data by GetSongBPM</a></p>
 </main>
 <div id="app" hidden></div><div role="status" id="toast"></div>
 <script id="reader" type="text/plain"></script>
