@@ -1,0 +1,34 @@
+name: Sign NAGA BPM 43
+on:
+  push:
+    branches: [preview/bpm43-web]
+    paths: ['.github/workflows/bpm43.yml', '.github/bpm43.plist']
+permissions:
+  contents: read
+jobs:
+  sign:
+    if: github.repository == 'hiroyukinagaoka-lang/naga-fitness' && github.event.repository.private == false
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/bpm43.plist
+          sparse-checkout-cone-mode: false
+      - name: Sign with Apple Shortcuts
+        run: |
+          set -eu
+          plutil -lint .github/bpm43.plist
+          mkdir -p input signed
+          plutil -convert binary1 .github/bpm43.plist -o 'input/NAGA BPM 43.shortcut'
+          /usr/bin/shortcuts sign --mode anyone --input 'input/NAGA BPM 43.shortcut' --output 'signed/NAGA BPM 43.shortcut'
+          test -s 'signed/NAGA BPM 43.shortcut'
+          test "$(head -c4 'signed/NAGA BPM 43.shortcut')" = AEA1
+          shasum -a 256 'signed/NAGA BPM 43.shortcut'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: naga-bpm-43
+          path: signed/*.shortcut
+          retention-days: 1
+          if-no-files-found: error
