@@ -5,7 +5,7 @@
  if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)q('#install').hidden=true
  const render=()=>{
    if(hasUpdate)return
-   state.textContent='v0.9.40 ・ '+(navigator.onLine?'':'オフライン ・ ')+(ready?'オフライン起動の準備完了':'初期データを準備しています…')
+   state.textContent='v0.9.41 ・ '+(navigator.onLine?'':'オフライン ・ ')+(ready?'オフライン起動の準備完了':'初期データを準備しています…')
  }
  let ready=false,hasUpdate=false
  addEventListener('online',render);addEventListener('offline',render)
@@ -13,7 +13,7 @@
   const checkVersion=()=>navigator.serviceWorker.controller?.postMessage('naga-version')
   navigator.serviceWorker.addEventListener('controllerchange',checkVersion)
   navigator.serviceWorker.addEventListener('message',event=>{
-   if(event.source!==navigator.serviceWorker.controller||event.data?.type!=='naga-version'||event.data.id==='e30a5a468049974d'||hasUpdate)return
+   if(event.source!==navigator.serviceWorker.controller||event.data?.type!=='naga-version'||event.data.id==='56fb08d0c324d2b2'||hasUpdate)return
    hasUpdate=true
    state.textContent='更新の準備ができました。'
    const reload=document.createElement('button')
@@ -45,7 +45,7 @@
    const hex=code.toLowerCase().replace(/[\s-]/g,'')
    if(!/^[a-f0-9]{32}$/.test(hex))throw Error('key')
    const key=await crypto.subtle.importKey('raw',Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['decrypt'])
-   const response=await fetch('./app-e30a5a468049974d.bin',{cache:'default'})
+   const response=await fetch('./app-56fb08d0c324d2b2.bin',{cache:'default'})
    if(!response.ok)throw Error('load')
    const data=new Uint8Array(await response.arrayBuffer())
    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12))
