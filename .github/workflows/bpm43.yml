@@ -15,6 +15,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: .github
+          sparse-checkout-cone-mode: false
       - name: Check signed contents with Apple Archive
         run: |
           set -euo pipefail
@@ -28,7 +29,7 @@ jobs:
           Path('leaf.der').write_bytes(plistlib.loads(data[12:12+n])['SigningCertificateChain'][0])
           PY
           openssl x509 -in leaf.der -inform DER -noout -pubkey | openssl pkey -pubin -outform DER > pub.der
-          tail -c 65 pub.der > pub.bin
+          python3 -c "from pathlib import Path; p=Path('pub.der').read_bytes(); assert len(p)==91 and p[-65]==4; Path('pub.bin').write_text('hex:'+p[-65:].hex())"
           aea decrypt -i .github/result943b.shortcut -o verified.aa -sign-pub pub.bin
           mkdir check
           aa extract -i verified.aa -d check
